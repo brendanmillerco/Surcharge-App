@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surcharge Compliance App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Surcharge Compliance App</h1>
+            <p class="subtitle">Credit Card Surcharge Calculator & Compliance Checker</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="calculator">Calculator</button>
+            <button class="tab-btn" data-tab="compliance">Compliance Check</button>
+            <button class="tab-btn" data-tab="jurisdictions">Jurisdictions</button>
+            <button class="tab-btn" data-tab="networks">Networks</button>
+        </nav>
+
+        <!-- Calculator Tab -->
+        <section id="calculator" class="tab-content active">
+            <div class="card">
+                <h2>Surcharge Calculator</h2>
+                <form id="calculatorForm">
+                    <div class="form-section">
+                        <h3>Merchant Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="merchantId">Merchant ID</label>
+                                <input type="text" id="merchantId" value="MERCH001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="merchantName">Merchant Name</label>
+                                <input type="text" id="merchantName" value="Sample Store" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jurisdiction">State/Province</label>
+                                <select id="jurisdiction" required>
+                                    <option value="">Select...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mdrPct">MDR (%)</label>
+                                <input type="number" id="mdrPct" value="2.5" step="0.01" min="0" max="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="surchargePct">Surcharge (%)</label>
+                                <input type="number" id="surchargePct" value="2.5" step="0.01" min="0" max="10">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Transaction Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount ($)</label>
+                                <input type="number" id="amount" value="100.00" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardBrand">Card Brand</label>
+                                <select id="cardBrand" required>
+                                    <option value="VISA">Visa</option>
+                                    <option value="MASTERCARD">Mastercard</option>
+                                    <option value="AMEX">American Express</option>
+                                    <option value="DISCOVER">Discover</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardType">Card Type</label>
+                                <select id="cardType" required>
+                                    <option value="CREDIT">Credit</option>
+                                    <option value="DEBIT">Debit</option>
+                                    <option value="PREPAID">Prepaid</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="isEcommerce">Channel</label>
+                                <select id="isEcommerce" required>
+                                    <option value="false">In-Store (POS)</option>
+                                    <option value="true">E-commerce</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Options</h3>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" id="surchargeEnabled" checked>
+                                Surcharge Enabled
+                            </label>
+                            <label>
+                                <input type="checkbox" id="amexOverride">
+                                AMEX Override (manual approval)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="discoverOverride">
+                                Discover Override (manual approval)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calculate Surcharge</button>
+                </form>
+            </div>
+
+            <div id="calculatorResult" class="result-card hidden">
+                <h2>Calculation Result</h2>
+                <div id="resultContent"></div>
+            </div>
+        </section>
+
+        <!-- Compliance Tab -->
+        <section id="compliance" class="tab-content">
+            <div class="card">
+                <h2>Merchant Compliance Check</h2>
+                <form id="complianceForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compMerchantId">Merchant ID</label>
+                            <input type="text" id="compMerchantId" value="MERCH001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="compMerchantName">Merchant Name</label>
+                            <input type="text" id="compMerchantName" value="Sample Store" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compCountry">Country</label>
+                            <select id="compCountry" required>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="compJurisdiction">State/Province</label>
+                            <select id="compJurisdiction" required>
+                                <option value="">Select...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compMdrPct">MDR (%)</label>
+                            <input type="number" id="compMdrPct" value="2.5" step="0.01" min="0" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="compSurchargePct">Surcharge (%)</label>
+                            <input type="number" id="compSurchargePct" value="2.5" step="0.01" min="0" max="10">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Accepted Card Brands</label>
+                        <div class="checkbox-group horizontal">
+                            <label><input type="checkbox" name="compBrands" value="VISA" checked> Visa</label>
+                            <label><input type="checkbox" name="compBrands" value="MASTERCARD" checked> Mastercard</label>
+                            <label><input type="checkbox" name="compBrands" value="AMEX"> AMEX</label>
+                            <label><input type="checkbox" name="compBrands" value="DISCOVER"> Discover</label>
+                        </div>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="compSurchargeEnabled" checked>
+                            Surcharge Enabled
+                        </label>
+                        <label>
+                            <input type="checkbox" id="compAmexOverride">
+                            AMEX Override
+                        </label>
+                        <label>
+                            <input type="checkbox" id="compDiscoverOverride">
+                            Discover Override
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Check Compliance</button>
+                </form>
+            </div>
+
+            <div id="complianceResult" class="result-card hidden">
+                <h2>Compliance Result</h2>
+                <div id="compResultContent"></div>
+            </div>
+        </section>
+
+        <!-- Jurisdictions Tab -->
+        <section id="jurisdictions" class="tab-content">
+            <div class="card">
+                <h2>Jurisdiction Rules</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jurCountry">Country</label>
+                        <select id="jurCountry">
+                            <option value="">All Countries</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jurFilter">Status Filter</label>
+                        <select id="jurFilter">
+                            <option value="">All</option>
+                            <option value="allowed">Allowed Only</option>
+                            <option value="prohibited">Prohibited Only</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="loadJurisdictions" class="btn-primary">Load Jurisdictions</button>
+            </div>
+
+            <div id="jurisdictionsList" class="result-card hidden">
+                <h2>Jurisdictions</h2>
+                <div id="jurContent"></div>
+            </div>
+        </section>
+
+        <!-- Networks Tab -->
+        <section id="networks" class="tab-content">
+            <div class="card">
+                <h2>Network Policies</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="netRegion">Region</label>
+                        <select id="netRegion">
+                            <option value="">All Regions</option>
+                            <option value="US">United States</option>
+                            <option value="CA">Canada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="netBrand">Brand</label>
+                        <select id="netBrand">
+                            <option value="">All Brands</option>
+                            <option value="VISA">Visa</option>
+                            <option value="MASTERCARD">Mastercard</option>
+                            <option value="AMEX">American Express</option>
+                            <option value="DISCOVER">Discover</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="loadNetworks" class="btn-primary">Load Networks</button>
+            </div>
+
+            <div id="networksList" class="result-card hidden">
+                <h2>Network Policies</h2>
+                <div id="netContent"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Policy Version: <span id="policyVersion">Loading...</span></p>
+            <p>Surcharge Compliance App - For educational and compliance purposes only</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

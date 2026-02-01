@@ -1,0 +1,413 @@
+{
+  "policy_version": "2026-01-31",
+  "networks": [
+    {
+      "brand": "VISA",
+      "region": "US",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "lesser_of_mdr_or_network_cap",
+        "network_cap_pct": 3,
+        "mdr_cap": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": true,
+        "pos": true,
+        "ecom_first_page": true,
+        "receipt": true
+      },
+      "risk_level": "LOW",
+      "presentation": {
+        "entry_signage": {
+          "min_font_pt": 32,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "must_not_be_smaller_than_surrounding": true
+        },
+        "pos_signage": {
+          "min_font_pt": 16,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "ecom_checkout": {
+          "min_font_pt": 10,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "cancel_option_required": true,
+          "placement": "before_payment_authorization"
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true,
+          "show_percentage": false
+        },
+        "prohibited_labels": ["non-cash adjustment", "non-cash fee", "processing fee", "card fee"]
+      }
+    },
+    {
+      "brand": "MASTERCARD",
+      "region": "US",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "lesser_of_mdr_or_network_cap",
+        "network_cap_pct": 4,
+        "mdr_cap": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": true,
+        "pos": true,
+        "ecom_first_page": true,
+        "receipt": true
+      },
+      "risk_level": "LOW",
+      "presentation": {
+        "entry_signage": {
+          "min_font_pt": 32,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "must_not_be_smaller_than_surrounding": true
+        },
+        "pos_signage": {
+          "min_font_pt": 16,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "ecom_checkout": {
+          "min_font_pt": 10,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "cancel_option_required": true,
+          "placement": "before_payment_authorization"
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true,
+          "show_percentage": false
+        },
+        "prohibited_labels": ["non-cash adjustment", "non-cash fee", "processing fee", "card fee"]
+      }
+    },
+    {
+      "brand": "AMEX",
+      "region": "US",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "parity_with_all_accepted_brands",
+        "network_cap_pct": null,
+        "mdr_cap": true,
+        "parity_required": true
+      },
+      "notices": {
+        "to_network": "depends",
+        "to_acquirer": true,
+        "lead_time_days": null
+      },
+      "disclosures": {
+        "entry": "conditional",
+        "pos": "conditional",
+        "ecom_first_page": "conditional",
+        "receipt": "conditional"
+      },
+      "risk_level": "HIGH",
+      "default_behavior": "BLOCK_UNLESS_OVERRIDE",
+      "presentation": {
+        "parity_note": "Surcharge on Amex is only permitted if the same surcharge terms are applied equally across ALL accepted payment brands including debit and prepaid — which conflicts with Visa/MC rules prohibiting debit/prepaid surcharges. Manual review required.",
+        "entry_signage": {
+          "min_font_pt": 32,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "pos_signage": {
+          "min_font_pt": 16,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "ecom_checkout": {
+          "min_font_pt": 10,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "cancel_option_required": true
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true
+        }
+      }
+    },
+    {
+      "brand": "DISCOVER",
+      "region": "US",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "actual_cost_only",
+        "network_cap_pct": null,
+        "mdr_cap": true,
+        "level_playing_field": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": "conditional",
+        "pos": "conditional",
+        "ecom_first_page": "conditional",
+        "receipt": "conditional"
+      },
+      "risk_level": "HIGH",
+      "default_behavior": "BLOCK_UNLESS_OVERRIDE",
+      "presentation": {
+        "level_playing_field_note": "Discover permits surcharging only if all competing accepted card brands are also surcharged. Verify parity with Visa, MC, and Amex before enabling.",
+        "entry_signage": {
+          "min_font_pt": 32,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "pos_signage": {
+          "min_font_pt": 16,
+          "font_family": "Arial",
+          "label": "surcharge"
+        },
+        "ecom_checkout": {
+          "min_font_pt": 10,
+          "font_family": "Arial",
+          "label": "surcharge",
+          "cancel_option_required": true
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true
+        }
+      }
+    },
+    {
+      "brand": "VISA",
+      "region": "CA",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "lesser_of_mdr_or_network_cap",
+        "network_cap_pct": 2.4,
+        "mdr_cap": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": true,
+        "pos": true,
+        "ecom_first_page": true,
+        "receipt": true
+      },
+      "risk_level": "LOW",
+      "presentation": {
+        "entry_signage": {
+          "label": "surcharge",
+          "placement": "store_entrance_and_website_homepage"
+        },
+        "pos_signage": {
+          "label": "surcharge",
+          "placement": "point_of_sale"
+        },
+        "ecom_checkout": {
+          "label": "surcharge",
+          "cancel_option_required": true,
+          "placement": "before_payment_authorization"
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true
+        },
+        "brand_or_product_level": "brand_level_uniform_rate_required"
+      }
+    },
+    {
+      "brand": "MASTERCARD",
+      "region": "CA",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "lesser_of_mdr_or_network_cap",
+        "network_cap_pct": 2.4,
+        "mdr_cap": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": true,
+        "pos": true,
+        "ecom_first_page": true,
+        "receipt": true
+      },
+      "risk_level": "LOW",
+      "presentation": {
+        "entry_signage": {
+          "label": "surcharge",
+          "placement": "store_entrance_and_website_homepage"
+        },
+        "pos_signage": {
+          "label": "surcharge",
+          "placement": "point_of_sale"
+        },
+        "ecom_checkout": {
+          "label": "surcharge",
+          "cancel_option_required": true,
+          "placement": "before_payment_authorization"
+        },
+        "receipt": {
+          "separate_line_item": true,
+          "label": "surcharge",
+          "show_dollar_amount": true
+        },
+        "brand_or_product_level": "brand_or_product_level_both_permitted"
+      }
+    },
+    {
+      "brand": "AMEX",
+      "region": "CA",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "parity_with_all_accepted_brands",
+        "network_cap_pct": null,
+        "mdr_cap": true,
+        "parity_required": true
+      },
+      "notices": {
+        "to_network": "depends",
+        "to_acquirer": true,
+        "lead_time_days": null
+      },
+      "disclosures": {
+        "entry": "conditional",
+        "pos": "conditional",
+        "ecom_first_page": "conditional",
+        "receipt": "conditional"
+      },
+      "risk_level": "HIGH",
+      "default_behavior": "BLOCK_UNLESS_OVERRIDE",
+      "presentation": {
+        "parity_note": "Surcharge on Amex is only permitted if the same surcharge terms are applied equally across ALL accepted payment brands."
+      }
+    },
+    {
+      "brand": "DISCOVER",
+      "region": "CA",
+      "allowed_card_types": ["CREDIT"],
+      "prohibited_card_types": ["DEBIT", "PREPAID"],
+      "cap": {
+        "basis": "actual_cost_only",
+        "network_cap_pct": null,
+        "mdr_cap": true,
+        "level_playing_field": true
+      },
+      "notices": {
+        "to_network": true,
+        "to_acquirer": true,
+        "lead_time_days": 30
+      },
+      "disclosures": {
+        "entry": "conditional",
+        "pos": "conditional",
+        "ecom_first_page": "conditional",
+        "receipt": "conditional"
+      },
+      "risk_level": "HIGH",
+      "default_behavior": "BLOCK_UNLESS_OVERRIDE",
+      "presentation": {
+        "level_playing_field_note": "Discover permits surcharging only if all competing accepted card brands are also surcharged."
+      }
+    }
+  ],
+  "jurisdictions": [
+    { "country": "US", "jurisdiction": "Alabama", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Alaska", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Arizona", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Arkansas", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "California", "status": "PROHIBITED", "presentation": { "note": "Banned effective July 1, 2024 under SB 478 (junk fee statute). Cash discounts remain legal." } },
+    { "country": "US", "jurisdiction": "Colorado", "status": "ALLOWED", "cap_pct": 2, "presentation": { "note": "State cap is 2% or actual processing cost, whichever is lower." } },
+    { "country": "US", "jurisdiction": "Connecticut", "status": "PROHIBITED", "presentation": { "note": "Longstanding ban. Cash discounts remain legal." } },
+    { "country": "US", "jurisdiction": "Delaware", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "District of Columbia", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Florida", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Georgia", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Hawaii", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Idaho", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Illinois", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Indiana", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Iowa", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Kansas", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Kentucky", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Louisiana", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Maine", "status": "PROHIBITED", "presentation": { "note": "State ban enforced by Attorney General. Government entities are exempt." } },
+    { "country": "US", "jurisdiction": "Maryland", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Massachusetts", "status": "PROHIBITED", "presentation": { "note": "Strict enforcement. Regulators actively monitor for hidden fees." } },
+    { "country": "US", "jurisdiction": "Michigan", "status": "ALLOWED", "enhanced_disclosure": true, "presentation": { "note": "Strict signage rules. Must post at every entrance AND every POS." } },
+    { "country": "US", "jurisdiction": "Minnesota", "status": "ALLOWED", "enhanced_disclosure": true, "presentation": { "note": "Surcharge must be incorporated into advertised price. Total-inclusive display required.", "price_display": "total_inclusive", "advertised_price_includes_surcharge": true } },
+    { "country": "US", "jurisdiction": "Mississippi", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Missouri", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Montana", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Nebraska", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Nevada", "status": "ALLOWED", "presentation": { "note": "Must not exceed actual cost. AG advises documentation if surcharge exceeds 1.5%.", "cap_basis": "actual_cost_only" } },
+    { "country": "US", "jurisdiction": "New Hampshire", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "New Jersey", "status": "ALLOWED", "presentation": { "note": "Must not exceed actual cost of acceptance per P.L. 2023, c.146.", "cap_basis": "actual_cost_only" } },
+    { "country": "US", "jurisdiction": "New Mexico", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "New York", "status": "ALLOWED", "enhanced_disclosure": true, "presentation": { "note": "Must show total inclusive price only. Separate subtotal prohibited at checkout. $500 fine per offense.", "cap_basis": "actual_cost_only", "price_display": "total_inclusive", "separate_subtotal_prohibited_at_checkout": true } },
+    { "country": "US", "jurisdiction": "North Carolina", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "North Dakota", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Ohio", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Oklahoma", "status": "ALLOWED", "presentation": { "note": "State ban ruled unconstitutional by federal courts. Effectively allowed." } },
+    { "country": "US", "jurisdiction": "Oregon", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Pennsylvania", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Rhode Island", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "South Carolina", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "South Dakota", "status": "ALLOWED", "presentation": { "note": "Must not exceed actual processing cost.", "cap_basis": "actual_cost_only" } },
+    { "country": "US", "jurisdiction": "Tennessee", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Texas", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Utah", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Vermont", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Virginia", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Washington", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "West Virginia", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Wisconsin", "status": "ALLOWED" },
+    { "country": "US", "jurisdiction": "Wyoming", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Alberta", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "British Columbia", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Manitoba", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "New Brunswick", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Newfoundland and Labrador", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Northwest Territories", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Nova Scotia", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Nunavut", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Ontario", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Prince Edward Island", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Quebec", "status": "ALLOWED", "presentation": { "note": "Surcharging permitted since October 2022 following settlement." } },
+    { "country": "CA", "jurisdiction": "Saskatchewan", "status": "ALLOWED" },
+    { "country": "CA", "jurisdiction": "Yukon", "status": "ALLOWED" }
+  ]
+}
