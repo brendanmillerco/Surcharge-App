@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import path from 'path';
 import routes from './routes';
 import { policyService } from './services/PolicyService';
 
@@ -14,7 +15,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve static files for frontend
-app.use(express.static('public'));
+const publicPath = path.join(__dirname, '..', 'public');
+app.use(express.static(publicPath));
 
 // API Routes
 app.use('/api', routes);
