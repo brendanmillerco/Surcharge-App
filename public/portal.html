@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Portal - Surcharge Compliance App</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Portal-specific styles */
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+        }
+        .portal-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .portal-nav button {
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .portal-nav button.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .stat-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        .stat-card.orange {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .stat-card.blue {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin: 0 0 8px 0;
+        }
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .stat-card .sub {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        .compliance-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .compliance-status.compliant {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+        }
+        .compliance-status.non-compliant {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+        }
+        .compliance-status .icon {
+            font-size: 24px;
+        }
+        .snippet-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .snippet-card h4 {
+            margin: 0 0 8px 0;
+            color: #1e293b;
+        }
+        .snippet-card p {
+            margin: 0 0 12px 0;
+            color: #64748b;
+            font-size: 14px;
+        }
+        .snippet-code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+        .preview-frame {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            background: white;
+            margin-top: 12px;
+        }
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .badge.success { background: #d1fae5; color: #065f46; }
+        .badge.warning { background: #fef3c7; color: #92400e; }
+        .badge.error { background: #fee2e2; color: #991b1b; }
+        .settings-form {
+            max-width: 600px;
+        }
+        .settings-form .form-group {
+            margin-bottom: 20px;
+        }
+        .api-key-display {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hidden { display: none; }
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Merchant Portal</h1>
+            <p class="subtitle">Surcharge Compliance Dashboard</p>
+        </header>
+
+        <!-- Auth Section (shown when not logged in) -->
+        <div id="authSection">
+            <div class="auth-container">
+                <div class="card">
+                    <nav class="tabs" style="margin-bottom: 20px;">
+                        <button class="tab-btn active" data-auth-tab="login">Login</button>
+                        <button class="tab-btn" data-auth-tab="register">Register</button>
+                    </nav>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <h2>Login to Your Account</h2>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                        <div id="loginError" class="error-msg hidden"></div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" id="regBusinessName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required minlength="6">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select id="regCountry">
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>State/Province</label>
+                                <select id="regJurisdiction"></select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>MDR (Merchant Discount Rate) %</label>
+                                <input type="number" id="regMdrPct" step="0.01" min="0" max="5" value="2.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Surcharge Rate %</label>
+                                <input type="number" id="regSurchargePct" step="0.01" min="0" max="4" value="2.5">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+                        <div id="registerError" class="error-msg hidden"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portal Section (shown when logged in) -->
+        <div id="portalSection" class="hidden">
+            <div class="user-info" style="margin-bottom: 24px; justify-content: space-between;">
+                <div>
+                    <strong id="merchantName"></strong>
+                    <span id="merchantEmail" style="color: #666; margin-left: 8px;"></span>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <nav class="portal-nav">
+                <button class="active" data-section="dashboard">Dashboard</button>
+                <button data-section="snippets">Code Snippets</button>
+                <button data-section="transactions">Transactions</button>
+                <button data-section="compliance">Compliance</button>
+                <button data-section="settings">Settings</button>
+            </nav>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="portal-section">
+                <div id="complianceAlert"></div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <h3>Today's Transactions</h3>
+                        <div class="value" id="statTodayCount">0</div>
+                        <div class="sub" id="statTodaySurcharge">$0.00 in surcharges</div>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>This Month</h3>
+                        <div class="value" id="statMonthCount">0</div>
+                        <div class="sub" id="statMonthSurcharge">$0.00 in surcharges</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <h3>Total Savings</h3>
+                        <div class="value" id="statTotalSavings">$0</div>
+                        <div class="sub">vs. absorbing fees</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <h3>Surcharge Rate</h3>
+                        <div class="value" id="statSurchargeRate">0%</div>
+                        <div class="sub" id="statEffectiveCap">Cap: 0%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Recent Transactions</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Card</th>
+                                    <th>Base Amount</th>
+                                    <th>Surcharge</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Snippets Section -->
+            <section id="snippetsSection" class="portal-section hidden">
+                <div class="card">
+                    <h2>Embeddable Code Snippets</h2>
+                    <p>Copy these code snippets to add compliant surcharge disclosures to your website, invoices, and receipts.</p>
+
+                    <div class="form-group" style="max-width: 200px; margin: 20px 0;">
+                        <label>Sample Amount ($)</label>
+                        <input type="number" id="snippetSampleAmount" value="100" min="1" step="0.01">
+                        <button class="copy-btn" onclick="loadSnippets()" style="margin-top: 8px;">Update Previews</button>
+                    </div>
+
+                    <div id="snippetsContainer"></div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactionsSection" class="portal-section hidden">
+                <div class="card">
+                    <h2>Transaction History</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Card Brand</th>
+                                    <th>Card Type</th>
+                                    <th>Base Amount</th>
+                                    <th>Surcharge</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h3>Monthly Summary</h3>
+                    <div id="monthlySummary"></div>
+                </div>
+            </section>
+
+            <!-- Compliance Section -->
+            <section id="complianceSection" class="portal-section hidden">
+                <div class="card">
+                    <h2>Compliance Status</h2>
+                    <div id="complianceDetails"></div>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h3>Compliance Events</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Details</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complianceEventsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="portal-section hidden">
+                <div class="card">
+                    <h2>Account Settings</h2>
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" id="settingsBusinessName">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Country</label>
+                                <select id="settingsCountry">
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>State/Province</label>
+                                <select id="settingsJurisdiction"></select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>MDR %</label>
+                                <input type="number" id="settingsMdrPct" step="0.01" min="0" max="5">
+                            </div>
+                            <div class="form-group">
+                                <label>Surcharge Rate %</label>
+                                <input type="number" id="settingsSurchargePct" step="0.01" min="0" max="4">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 8px;">
+                                <input type="checkbox" id="settingsSurchargeEnabled">
+                                Surcharging Enabled
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Settings</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top: 24px;">
+                    <h3>API Key</h3>
+                    <p>Use this API key to integrate surcharge calculations into your payment system.</p>
+                    <div class="api-key-display">
+                        <code id="apiKeyDisplay">••••••••••••••••</code>
+                        <div>
+                            <button class="copy-btn" onclick="toggleApiKey()">Show</button>
+                            <button class="copy-btn" onclick="copyApiKey()">Copy</button>
+                            <button class="copy-btn" onclick="regenerateApiKey()" style="background: #f59e0b;">Regenerate</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer style="margin-top: 40px; text-align: center; color: #666; font-size: 14px;">
+            Policy Version: <span id="footerPolicyVersion">-</span>
+        </footer>
+    </div>
+
+    <script src="portal.js"></script>
+</body>
+</html>
